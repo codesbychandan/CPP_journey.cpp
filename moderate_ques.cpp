@@ -247,3 +247,226 @@ int main() {
 
 
 
+
+
+
+
+
+
+// Q6. Complex Number Addition Using Operator Overloading
+// Question: Create a Complex class with real and imaginary parts. Overload the + operator to add two complex numbers.
+
+#include <iostream>
+using namespace std;
+
+class Complex {
+private:
+    int real, imaginary;
+
+public:
+    Complex(int r = 0, int i = 0) {
+        real = r;
+        imaginary = i;
+    }
+
+    Complex operator+(Complex obj) {
+        return Complex(real + obj.real,
+                       imaginary + obj.imaginary);
+    }
+
+    void display() {
+        cout << real << " + " << imaginary << "i" << endl;
+    }
+};
+
+int main() {
+    Complex c1(5, 3);
+    Complex c2(2, 4);
+
+    Complex c3 = c1 + c2;
+
+    cout << "First number: ";
+    c1.display();
+
+    cout << "Second number: ";
+    c2.display();
+
+    cout << "Sum: ";
+    c3.display();
+
+    return 0;
+}
+
+
+
+// Q7. Abstract Class – Payment System
+// Question: Create an abstract class Payment with a pure virtual function pay(). Implement it in two derived classes: UPIPayment and CardPayment.
+
+#include <iostream>
+using namespace std;
+
+class Payment {
+public:
+    virtual void pay(double amount) = 0;
+
+    virtual ~Payment() {}
+};
+
+class UPIPayment : public Payment {
+public:
+    void pay(double amount) override {
+        cout << "Paid Rs. " << amount
+             << " using UPI." << endl;
+    }
+};
+
+class CardPayment : public Payment {
+public:
+    void pay(double amount) override {
+        cout << "Paid Rs. " << amount
+             << " using Card." << endl;
+    }
+};
+
+int main() {
+    UPIPayment upi;
+    CardPayment card;
+
+    Payment* ptr;
+
+    ptr = &upi;
+    ptr->pay(1500);
+
+    ptr = &card;
+    ptr->pay(2500);
+
+    return 0;
+}
+
+
+
+// Q8. Multiple Inheritance – Student Result System
+// Question: Create two base classes Academic and Sports. Derive a class Result from both and calculate the combined score.
+
+#include <iostream>
+using namespace std;
+
+class Academic {
+protected:
+    int marks;
+
+public:
+    void setMarks(int m) {
+        marks = m;
+    }
+};
+
+class Sports {
+protected:
+    int sportsScore;
+
+public:
+    void setSportsScore(int s) {
+        sportsScore = s;
+    }
+};
+
+class Result : public Academic, public Sports {
+public:
+    void displayResult() {
+        cout << "Academic Marks: " << marks << endl;
+        cout << "Sports Score: " << sportsScore << endl;
+
+        cout << "Combined Score: "
+             << marks + sportsScore << endl;
+    }
+};
+
+int main() {
+    Result student;
+
+    student.setMarks(85);
+    student.setSportsScore(10);
+
+    student.displayResult();
+
+    return 0;
+}
+
+
+
+// Q9. Static Data Member – Count Objects
+// Question: Create a class Employee with a static data member that counts how many objects have been created.
+
+#include <iostream>
+using namespace std;
+
+class Employee {
+private:
+    static int count;
+
+public:
+    Employee() {
+        count++;
+    }
+
+    static void displayCount() {
+        cout << "Total Employees: " << count << endl;
+    }
+};
+
+int Employee::count = 0;
+
+int main() {
+    Employee e1;
+    Employee e2;
+
+    Employee::displayCount();
+
+    Employee e3;
+    Employee e4;
+
+    Employee::displayCount();
+
+    return 0;
+}
+
+
+
+// Q10. Composition – Car and Engine
+// Question: Create an Engine class and a Car class. The Car class should contain an Engine object and use it to start the car.
+
+#include <iostream>
+using namespace std;
+
+class Engine {
+public:
+    void start() {
+        cout << "Engine started." << endl;
+    }
+};
+
+class Car {
+private:
+    Engine engine;
+
+public:
+    void startCar() {
+        cout << "Starting car..." << endl;
+
+        engine.start();
+
+        cout << "Car is ready to move." << endl;
+    }
+};
+
+int main() {
+    Car myCar;
+
+    myCar.startCar();
+
+    return 0;
+}
+
+
+
