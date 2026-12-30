@@ -469,4 +469,95 @@ int main() {
 }
 
 
+// ==========================================
+// Q11. Copy Constructor
+// ==========================================
+
+#include <iostream>
+#include <string>
+using namespace std;
+
+class Student {
+private:
+    string name;
+    int rollNo;
+
+public:
+    // Parameterized constructor
+    Student(string n, int r) {
+        name = n;
+        rollNo = r;
+    }
+
+    // Copy constructor
+    Student(const Student &s) {
+        name = s.name;
+        rollNo = s.rollNo;
+    }
+
+    void display() {
+        cout << "Name: " << name << endl;
+        cout << "Roll No: " << rollNo << endl;
+    }
+};
+
+int main() {
+    Student s1("Rahul", 101);
+
+    // Copying s1 into s2
+    Student s2 = s1;
+
+    cout << "Original Student:" << endl;
+    s1.display();
+
+    cout << "\nCopied Student:" << endl;
+    s2.display();
+
+    return 0;
+}
+
+
+
+// ==========================================
+// Q12. Friend Function
+// ==========================================
+
+#include <iostream>
+using namespace std;
+
+class Number {
+private:
+    int value;
+
+public:
+    Number(int v) {
+        value = v;
+    }
+
+    // Declaring friend function
+    friend void findGreater(Number n1, Number n2);
+};
+
+// Friend function definition
+void findGreater(Number n1, Number n2) {
+    if (n1.value > n2.value) {
+        cout << n1.value << " is greater." << endl;
+    }
+    else if (n2.value > n1.value) {
+        cout << n2.value << " is greater." << endl;
+    }
+    else {
+        cout << "Both numbers are equal." << endl;
+    }
+}
+
+int main() {
+    Number n1(50);
+    Number n2(75);
+
+    findGreater(n1, n2);
+
+    return 0;
+}
+
 
