@@ -561,3 +561,158 @@ int main() {
 }
 
 
+Q13. Deep Copy Using Copy Constructor
+Question: Create a Student class that dynamically allocates memory for marks. Implement a copy constructor to perform a deep copy so that changing one object's marks does not affect the other.
+// ==========================================
+// Q13. Deep Copy Using Copy Constructor
+// ==========================================
+
+#include <iostream>
+using namespace std;
+
+class Student {
+private:
+    int *marks;
+
+public:
+    Student(int m) {
+        marks = new int(m);
+    }
+
+    // Deep copy constructor
+    Student(const Student &s) {
+        marks = new int(*s.marks);
+    }
+
+    void setMarks(int m) {
+        *marks = m;
+    }
+
+    void display() {
+        cout << "Marks: " << *marks << endl;
+    }
+
+    ~Student() {
+        delete marks;
+    }
+};
+
+int main() {
+    Student s1(85);
+    Student s2 = s1;
+
+    s2.setMarks(95);
+
+    cout << "Student 1: ";
+    s1.display();
+
+    cout << "Student 2: ";
+    s2.display();
+
+    return 0;
+}
+
+
+Concept: Deep Copy, Copy Constructor, Dynamic Memory Allocation, Destructor.
+Q14. Operator Overloading for Complex Numbers
+Question: Create a Complex class and overload the + and - operators to perform addition and subtraction of two complex numbers.
+// ==========================================
+// Q14. Operator Overloading
+// ==========================================
+
+#include <iostream>
+using namespace std;
+
+class Complex {
+private:
+    int real, imaginary;
+
+public:
+    Complex(int r = 0, int i = 0) {
+        real = r;
+        imaginary = i;
+    }
+
+    Complex operator+(Complex c) {
+        return Complex(real + c.real,
+                       imaginary + c.imaginary);
+    }
+
+    Complex operator-(Complex c) {
+        return Complex(real - c.real,
+                       imaginary - c.imaginary);
+    }
+
+    void display() {
+        cout << real;
+
+        if (imaginary >= 0)
+            cout << " + " << imaginary << "i";
+        else
+            cout << " - " << -imaginary << "i";
+
+        cout << endl;
+    }
+};
+
+int main() {
+    Complex c1(10, 5);
+    Complex c2(4, 3);
+
+    Complex sum = c1 + c2;
+    Complex difference = c1 - c2;
+
+    cout << "Addition: ";
+    sum.display();
+
+    cout << "Subtraction: ";
+    difference.display();
+
+    return 0;
+}
+
+
+Concept: Operator Overloading, Compile-time Polymorphism.
+Q15. Virtual Destructor
+Question: Create a base class Person and derived class Student. Use a virtual destructor to ensure that both destructors are called correctly when deleting a derived object through a base-class pointer.
+// ==========================================
+// Q15. Virtual Destructor
+// ==========================================
+
+#include <iostream>
+using namespace std;
+
+class Person {
+public:
+    Person() {
+        cout << "Person Constructor Called" << endl;
+    }
+
+    virtual ~Person() {
+        cout << "Person Destructor Called" << endl;
+    }
+};
+
+class Student : public Person {
+public:
+    Student() {
+        cout << "Student Constructor Called" << endl;
+    }
+
+    ~Student() {
+        cout << "Student Destructor Called" << endl;
+    }
+};
+
+int main() {
+    Person *ptr = new Student();
+
+    delete ptr;
+
+    return 0;
+}
+
+
+// Concept: Virtual Destructor, Inheritance, Runtime Polymorphism.
+
+
